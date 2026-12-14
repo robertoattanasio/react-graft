@@ -15,7 +15,7 @@
   ],
   "license": "MIT",
   "author": "Roberto Attanasio",
-  "homepage": "https://react-graft.robertoattanasio.com",
+  "homepage": "https://dev.robertoattanasio.com/en/react-graft",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/robertoattanasio/react-graft.git"
@@ -28,7 +28,8 @@
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
-    "src"
+    "src",
+    "docs"
   ],
   "workspaces": [
     "."
@@ -41,7 +42,10 @@
     "./hooks": {
       "types": "./dist/hooks/index.d.ts",
       "default": "./dist/hooks/index.js"
-    }
+    },
+    "./README.md": "./README.md",
+    "./docs/*": "./docs/*",
+    "./package.json": "./package.json"
   },
   "sideEffects": false,
   "engines": {

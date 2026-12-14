@@ -6,9 +6,11 @@ A value with a setter and a reset.
 useGraftStore<T>(options: UseGraftStoreOptions<T>): GraftStore<T>
 ```
 
-| Option         | Type | Default  |                   |
-| -------------- | ---- | -------- | ----------------- |
-| `defaultValue` | `T`  | required | the initial value |
+| Option         | Type | Required | Default |                   |
+| -------------- | ---- | -------- | ------- | ----------------- |
+| `defaultValue` | `T`  | yes      |         | the initial value |
+
+## Returns
 
 | Field        | Type                          |                                       |
 | ------------ | ----------------------------- | ------------------------------------- |

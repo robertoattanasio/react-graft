@@ -6,11 +6,11 @@ Turns a hook into a context: a `Provider` that runs the hook, and a `use` that r
 createGraft<TOptions, TValue>(options: CreateGraftOptions<TOptions, TValue>): Graft<TOptions, TValue>
 ```
 
-| Option   | Type                            | Default   |                                                          |
-| -------- | ------------------------------- | --------- | -------------------------------------------------------- |
-| `graft`  | `(options: TOptions) => TValue` | required  | the hook the provider runs                               |
-| `inject` | `GraftInject<TValue>[]`         | `[]`      | hooks run inside the provider, see [inject](./inject.md) |
-| `name`   | `string`                        | `"Graft"` | shown in React DevTools and in the error message         |
+| Option   | Type                            | Required | Default   |                                                          |
+| -------- | ------------------------------- | -------- | --------- | -------------------------------------------------------- |
+| `graft`  | `(options: TOptions) => TValue` | yes      |           | the hook the provider runs                               |
+| `inject` | `GraftInject<TValue>[]`         |          | `[]`      | hooks run inside the provider, see [inject](./inject.md) |
+| `name`   | `string`                        |          | `"Graft"` | shown in React DevTools and in the error message         |
 
 ## Returns
 

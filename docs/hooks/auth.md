@@ -6,9 +6,11 @@ A token, and whether there is one.
 useGraftAuth<T = string>(options?: UseGraftAuthOptions<T>): GraftAuth<T>
 ```
 
-| Option         | Type        | Default |                   |
-| -------------- | ----------- | ------- | ----------------- |
-| `defaultValue` | `T \| null` | `null`  | the initial token |
+| Option         | Type        | Required | Default |                   |
+| -------------- | ----------- | -------- | ------- | ----------------- |
+| `defaultValue` | `T \| null` |          | `null`  | the initial token |
+
+## Returns
 
 | Field          | Type                 |                        |
 | -------------- | -------------------- | ---------------------- |

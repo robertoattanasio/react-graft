@@ -6,11 +6,13 @@ A step number between bounds, with the history of the steps reached.
 useGraftStep(options?: UseGraftStepOptions): GraftStep
 ```
 
-| Option         | Type     | Default     |                |
-| -------------- | -------- | ----------- | -------------- |
-| `defaultValue` | `number` | `0`         | the first step |
-| `min`          | `number` | `-Infinity` |                |
-| `max`          | `number` | `Infinity`  |                |
+| Option         | Type     | Required | Default     |                |
+| -------------- | -------- | -------- | ----------- | -------------- |
+| `defaultValue` | `number` |          | `0`         | the first step |
+| `min`          | `number` |          | `-Infinity` |                |
+| `max`          | `number` |          | `Infinity`  |                |
+
+## Returns
 
 | Field     | Type                     |                                              |
 | --------- | ------------------------ | -------------------------------------------- |

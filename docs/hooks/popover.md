@@ -6,9 +6,11 @@ The open state of a popover, with a payload and a ref for its anchor.
 useGraftPopover<T, E = unknown>(options?: UseGraftPopoverOptions): GraftPopover<T, E>
 ```
 
-| Option           | Type      | Default |             |
-| ---------------- | --------- | ------- | ----------- |
-| `isActiveOnLoad` | `boolean` | `false` | starts open |
+| Option           | Type      | Required | Default |             |
+| ---------------- | --------- | -------- | ------- | ----------- |
+| `isActiveOnLoad` | `boolean` |          | `false` | starts open |
+
+## Returns
 
 | Field       | Type                            |                                 |
 | ----------- | ------------------------------- | ------------------------------- |

@@ -6,9 +6,11 @@ The open state of a dialog, with a payload.
 useGraftDialog<T>(options?: UseGraftDialogOptions): GraftDialog<T>
 ```
 
-| Option           | Type      | Default |             |
-| ---------------- | --------- | ------- | ----------- |
-| `isActiveOnLoad` | `boolean` | `false` | starts open |
+| Option           | Type      | Required | Default |             |
+| ---------------- | --------- | -------- | ------- | ----------- |
+| `isActiveOnLoad` | `boolean` |          | `false` | starts open |
+
+## Returns
 
 | Field      | Type                            |                                |
 | ---------- | ------------------------------- | ------------------------------ |

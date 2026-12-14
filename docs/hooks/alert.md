@@ -6,6 +6,8 @@ A confirmation: `open` returns a promise that resolves with the answer.
 useGraftAlert<T>(): GraftAlert<T>
 ```
 
+## Returns
+
 | Field       | Type                                        |                                                       |
 | ----------- | ------------------------------------------- | ----------------------------------------------------- |
 | `id`        | `string`                                    | from `useId`, for `aria-*` attributes                 |

@@ -6,11 +6,13 @@ A countdown in seconds.
 useGraftCounter(options?: UseGraftCounterOptions): GraftCounter
 ```
 
-| Option         | Type             | Default |                                                     |
-| -------------- | ---------------- | ------- | --------------------------------------------------- |
-| `duration`     | `number`         | `30`    | seconds `start()` counts from                       |
-| `defaultValue` | `number \| null` | `null`  | seconds to count from on load, `duration` if `null` |
-| `startOnLoad`  | `boolean`        | `false` | starts counting on mount                            |
+| Option         | Type             | Required | Default |                                                     |
+| -------------- | ---------------- | -------- | ------- | --------------------------------------------------- |
+| `duration`     | `number`         |          | `30`    | seconds `start()` counts from                       |
+| `defaultValue` | `number \| null` |          | `null`  | seconds to count from on load, `duration` if `null` |
+| `startOnLoad`  | `boolean`        |          | `false` | starts counting on mount                            |
+
+## Returns
 
 | Field        | Type                         |                                              |
 | ------------ | ---------------------------- | -------------------------------------------- |

@@ -6,7 +6,7 @@ Each component re-renders only when a field it read has changed. A player that u
 
 Package: [npmjs.com/package/react-graft](https://www.npmjs.com/package/react-graft)
 
-Documentation and a live example: [react-graft.robertoattanasio.com](https://react-graft.robertoattanasio.com)
+Documentation: [dev.robertoattanasio.com/en/react-graft](https://dev.robertoattanasio.com/en/react-graft)
 
 ## Installation
 

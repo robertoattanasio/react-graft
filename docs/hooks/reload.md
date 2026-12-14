@@ -6,9 +6,11 @@ A flag that turns on, then off again after a delay: a way to unmount and mount a
 useGraftReload(options?: UseGraftReloadOptions): GraftReload
 ```
 
-| Option  | Type     | Default |                                         |
-| ------- | -------- | ------- | --------------------------------------- |
-| `delay` | `number` | `0`     | milliseconds `isReloading` stays `true` |
+| Option  | Type     | Required | Default |                                         |
+| ------- | -------- | -------- | ------- | --------------------------------------- |
+| `delay` | `number` |          | `0`     | milliseconds `isReloading` stays `true` |
+
+## Returns
 
 | Field         | Type         |                              |
 | ------------- | ------------ | ---------------------------- |
