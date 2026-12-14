@@ -1,5 +1,12 @@
 # react-graft
 
+## 2.0.1
+
+### Patch Changes
+
+- 218b1e4: The docs ship in the package and can be imported: `react-graft/README.md`, `react-graft/docs/*`, `react-graft/package.json`. Every table of options says whether the option is required, and every hook lists what it returns under its own heading. The docs moved to [dev.robertoattanasio.com/en/react-graft](https://dev.robertoattanasio.com/en/react-graft).
+- 710b37b: The pages of the hooks moved out of `docs/hooks/`, one file per hook named after it: `docs/use-graft-alert.md`.
+
 ## 2.0.0
 
 ### Major Changes
