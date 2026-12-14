@@ -26,10 +26,13 @@ useGraftReload(options?: UseGraftReloadOptions): GraftReload
 ## Example
 
 ```tsx
-const { isReloading, onReload } = GraftGallery.use();
+export const GraftGallery = createGraft({ name: "GraftGallery", graft: useGraftReload });
 
-{
-  !isReloading && <Gallery />;
-}
-<button onClick={onReload}>Reload</button>;
+const Gallery = () => {
+  const { isReloading, onReload } = GraftGallery.use();
+
+  if (isReloading) return null;
+
+  return <button onClick={onReload}>Reload</button>;
+};
 ```

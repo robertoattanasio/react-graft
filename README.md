@@ -67,7 +67,7 @@ A click re-renders `LikeCount`, which read `value`. `LikeButton` read only `like
 
 - **Fields.** Reading `value` subscribes the component to `value`, and to nothing else.
 - **Nested fields.** Reading `track.title` re-renders only when the title changes, even if the hook returns a new `track` object on every render with the same title.
-- **Functions.** Every function in the value keeps the same identity for the life of the provider and always calls the latest version. Inline functions in the hook are fine, and so are they in effect dependencies.
+- **Functions.** Every function at the top level of the value keeps the same identity for the life of the provider and always calls the latest version. Inline functions in the hook are fine, and so are they in effect dependencies.
 - **The provider itself.** When the hook re-renders and returns the same fields, no reader re-renders.
 
 The tracking is done by [proxy-compare](https://www.npmjs.com/package/proxy-compare), the package's only dependency.
@@ -162,7 +162,7 @@ Ready-made hooks under `react-graft/hooks`, each one a graft on its own:
 The API is the same. What changes is when components re-render:
 
 - In 1.x every reader re-rendered with the provider. In 2.0 a reader re-renders only when a field it read has changed.
-- Functions in the value now keep their identity. `useCallback` in the hook still works, and is no longer needed.
+- Functions at the top level of the value now keep their identity. `useCallback` in the hook still works, and is no longer needed.
 - A component that read a field only inside an event handler used to see the latest value because it re-rendered anyway. Read that field in render, or call a function from the hook.
 
 ## Scripts

@@ -6,11 +6,11 @@ Turns a hook into a context: a `Provider` that runs the hook, and a `use` that r
 createGraft<TOptions, TValue>(options: CreateGraftOptions<TOptions, TValue>): Graft<TOptions, TValue>
 ```
 
-| Option   | Type                            | Required | Default   |                                                          |
-| -------- | ------------------------------- | -------- | --------- | -------------------------------------------------------- |
-| `graft`  | `(options: TOptions) => TValue` | yes      |           | the hook the provider runs                               |
-| `inject` | `GraftInject<TValue>[]`         |          | `[]`      | hooks run inside the provider, see [inject](./inject.md) |
-| `name`   | `string`                        |          | `"Graft"` | shown in React DevTools and in the error message         |
+| Option   | Type                             | Required | Default   |                                                          |
+| -------- | -------------------------------- | -------- | --------- | -------------------------------------------------------- |
+| `graft`  | `(options: TOptions) => TValue`  | yes      |           | the hook the provider runs                               |
+| `inject` | `readonly GraftInject<TValue>[]` |          | `[]`      | hooks run inside the provider, see [inject](./inject.md) |
+| `name`   | `string`                         |          | `"Graft"` | shown in React DevTools and in the error message         |
 
 ## Returns
 
@@ -30,7 +30,8 @@ Types: `CreateGraftOptions`, `Graft`, `GraftInject`.
 - The context isn't returned: mounting the provider is the only way to supply a value.
 - The value is expected to be a plain object. Anything else is provided as it is and compared by identity.
 - `use()` returns a tracked snapshot of the value: a reader re-renders only when a field it read has changed, nested fields included. The provider re-rendering with the same fields re-renders no reader.
-- A function in the value is wrapped once: its identity never changes, and it always calls the function of the latest render. Inline functions in the hook are fine, and so are they in effect dependencies.
+- A function at the top level of the value is wrapped once: its identity never changes, and it always calls the function of the latest render. Inline functions in the hook are fine, and so are they in effect dependencies. Functions inside a nested object are provided as they are.
+- Calling a wrapped function whose field is no longer a function throws `"<field> is not a function anymore."`.
 - `Graft.use` and the injected hooks have hook names, so `react-hooks/rules-of-hooks` checks them.
 - Nothing here renders an element, touches the DOM or uses a browser API.
 

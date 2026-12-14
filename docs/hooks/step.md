@@ -27,7 +27,7 @@ useGraftStep(options?: UseGraftStepOptions): GraftStep
 
 ## Behavior
 
-- Every move is clamped between `min` and `max`.
+- Every move is clamped between `min` and `max`. `defaultValue` is not: the first step is used as it is.
 - A move that doesn't change the step, such as `onNext` at `max`, adds nothing to `history`.
 - `history` is never trimmed: going back adds the step reached.
 
