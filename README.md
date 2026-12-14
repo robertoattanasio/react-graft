@@ -1,4 +1,4 @@
-# react-graft
+# React Graft
 
 `react-graft` turns a hook into a typed React context. You write a feature's state, actions and effects as one ordinary hook, and `createGraft` gives you a `Provider`, the component that runs the hook for a part of the tree, and a `use()` function that reads its value anywhere below it.
 
