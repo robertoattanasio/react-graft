@@ -148,14 +148,14 @@ const ShareButton = () => {
 
 Ready-made hooks under `react-graft/hooks`, each one a graft on its own:
 
-- [useGraftAlert](./docs/hooks/alert.md)
-- [useGraftAuth](./docs/hooks/auth.md)
-- [useGraftCounter](./docs/hooks/counter.md)
-- [useGraftDialog](./docs/hooks/dialog.md)
-- [useGraftPopover](./docs/hooks/popover.md)
-- [useGraftReload](./docs/hooks/reload.md)
-- [useGraftStep](./docs/hooks/step.md)
-- [useGraftStore](./docs/hooks/store.md)
+- [useGraftAlert](./docs/use-graft-alert.md)
+- [useGraftAuth](./docs/use-graft-auth.md)
+- [useGraftCounter](./docs/use-graft-counter.md)
+- [useGraftDialog](./docs/use-graft-dialog.md)
+- [useGraftPopover](./docs/use-graft-popover.md)
+- [useGraftReload](./docs/use-graft-reload.md)
+- [useGraftStep](./docs/use-graft-step.md)
+- [useGraftStore](./docs/use-graft-store.md)
 
 ## Upgrading from 1.x
 

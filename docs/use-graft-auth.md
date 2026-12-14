@@ -22,7 +22,7 @@ useGraftAuth<T = string>(options?: UseGraftAuthOptions<T>): GraftAuth<T>
 
 ## Behavior
 
-- State only: storing the token, in a cookie or `localStorage`, is up to the consumer, for example in an [injected](../inject.md) hook.
+- State only: storing the token, in a cookie or `localStorage`, is up to the consumer, for example in an [injected](./inject.md) hook.
 
 ## Example
 

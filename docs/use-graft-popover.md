@@ -23,7 +23,7 @@ useGraftPopover<T, E = unknown>(options?: UseGraftPopoverOptions): GraftPopover<
 
 ## Behavior
 
-- Same as [useGraftDialog](./dialog.md), plus `anchorRef`. `E` is the anchor's type, such as `HTMLButtonElement`.
+- Same as [useGraftDialog](./use-graft-dialog.md), plus `anchorRef`. `E` is the anchor's type, such as `HTMLButtonElement`.
 - Positioning is up to the consumer: the hook only holds the ref.
 
 ## Example
