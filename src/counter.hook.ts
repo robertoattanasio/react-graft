@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 
-import type { GraftCounter, UseGraftCounterOptions } from "./type.js";
+import type { GraftCounter, UseGraftCounterOptions } from "./counter.type.js";
 
 const remainingFrom = (deadline: number): number => Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
 

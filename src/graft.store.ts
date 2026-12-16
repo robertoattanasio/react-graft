@@ -1,4 +1,4 @@
-import type { GraftCaller, GraftStore } from "./type.js";
+import type { GraftCaller, GraftStore } from "./graft.type.js";
 
 export const createGraftStore = <TValue>(value: TValue): GraftStore<TValue> => {
   const store: GraftStore<TValue> = {

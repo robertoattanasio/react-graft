@@ -1,6 +1,6 @@
 import { useCallback, useId, useState } from "react";
 
-import type { GraftStep, UseGraftStepOptions } from "./type.js";
+import type { GraftStep, UseGraftStepOptions } from "./step.type.js";
 
 export const useGraftStep = ({
   defaultValue = 0,

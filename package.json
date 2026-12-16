@@ -28,6 +28,8 @@
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
+    "index.ts",
+    "hooks.ts",
     "src",
     "docs",
     "CHANGELOG.md"
@@ -41,8 +43,8 @@
       "default": "./dist/index.js"
     },
     "./hooks": {
-      "types": "./dist/hooks/index.d.ts",
-      "default": "./dist/hooks/index.js"
+      "types": "./dist/hooks.d.ts",
+      "default": "./dist/hooks.js"
     },
     "./README.md": "./README.md",
     "./docs/*": "./docs/*",

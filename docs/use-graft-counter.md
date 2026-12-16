@@ -27,8 +27,8 @@ useGraftCounter(options?: UseGraftCounterOptions): GraftCounter
 
 - Counts against a deadline, not by decrementing: a throttled background tab doesn't slow it down.
 - Ticks once a second, and stops by itself at `0`.
-- `start()` while counting restarts from the new value. `start(0)` does nothing.
-- `defaultValue` is read only with `startOnLoad`.
+- `start()` while counting restarts from the new value. `start(0)`, or a negative value, does nothing.
+- `defaultValue` is read only with `startOnLoad`. At `0` or below nothing starts on load.
 
 ## Example
 

@@ -28,7 +28,7 @@ Types: `CreateGraftOptions`, `Graft`, `GraftInject`.
 - Each provider is an independent instance of the hook. Two providers, two states.
 - `use()` throws `"<name> was read outside its provider."` outside a provider.
 - The context isn't returned: mounting the provider is the only way to supply a value.
-- The value is expected to be a plain object. Anything else is provided as it is and compared by identity.
+- The value is expected to be a plain object. An array is provided as it is and tracked item by item, but its functions are not wrapped. Anything else, a primitive or a class instance, is provided as it is and compared by identity.
 - `use()` returns a tracked snapshot of the value: a reader re-renders only when a field it read has changed, nested fields included. The provider re-rendering with the same fields re-renders no reader.
 - A function at the top level of the value is wrapped once: its identity never changes, and it always calls the function of the latest render. Inline functions in the hook are fine, and so are they in effect dependencies. Functions inside a nested object are provided as they are.
 - Calling a wrapped function whose field is no longer a function throws `"<field> is not a function anymore."`.
@@ -65,7 +65,7 @@ const Position = () => {
 };
 ```
 
-This one reads `position` only when the button is clicked. During render it reads nothing, so it never re-renders, and the click shares the position of its first render:
+This one reads `position` only when the button is clicked. During render it reads nothing, and a reader that reads nothing follows everything: it re-renders at every change of the graft, whatever the field. The click shares the right position, at the cost of renders it doesn't need:
 
 ```tsx
 const ShareButton = () => {
@@ -75,7 +75,7 @@ const ShareButton = () => {
 };
 ```
 
-Read the field in render, so the component follows it:
+Read the field in render, so the component follows only that one:
 
 ```tsx
 const ShareButton = () => {

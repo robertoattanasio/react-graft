@@ -77,7 +77,7 @@ The tracking is done by [proxy-compare](https://www.npmjs.com/package/proxy-comp
 - **Read in render what you use.** A field that a component reads only inside an event handler isn't tracked, so the handler sees the value from the component's last render. Read the field in render, or call a function from the hook, which always sees the latest state. See the example below.
 - **Destructure, don't pass the whole value on.** A component that hands the whole snapshot to a child, or to `JSON.stringify`, reads every field and re-renders on every change.
 - **Don't use the snapshot as a whole in dependencies.** It's a new object whenever a field changes. Put its fields in `useEffect`, `useMemo` and `memo` comparisons instead.
-- **Plain objects only.** The hook should return a plain object. Anything else is provided as it is and compared by identity, as a plain context would.
+- **Plain objects only.** The hook should return a plain object. An array is provided as it is and tracked item by item, but its functions don't get a stable identity. Anything else, a primitive or a class instance, is provided as it is and compared by identity, as a plain context would.
 - **Concurrent renders.** The provider publishes the new value while it renders, so the components that mount in the same render see it at once. If React throws that render away, in a transition or under Suspense, a reader that re-renders before the next commit can show the discarded value for one render.
 
 ### Where you read a field
@@ -100,7 +100,7 @@ const Position = () => {
 };
 ```
 
-This one reads `position` only when the button is clicked. During render it reads nothing, so it never re-renders, and the click shares the position of its first render:
+This one reads `position` only when the button is clicked. During render it reads nothing, and a reader that reads nothing follows everything: it re-renders at every change of the graft, whatever the field. The click shares the right position, at the cost of renders it doesn't need:
 
 ```tsx
 const ShareButton = () => {
@@ -110,7 +110,7 @@ const ShareButton = () => {
 };
 ```
 
-Read the field in render, so the component follows it:
+Read the field in render, so the component follows only that one:
 
 ```tsx
 const ShareButton = () => {
@@ -148,14 +148,14 @@ const ShareButton = () => {
 
 Ready-made hooks under `react-graft/hooks`, each one a graft on its own:
 
-- [useGraftAlert](./docs/use-graft-alert.md)
-- [useGraftAuth](./docs/use-graft-auth.md)
-- [useGraftCounter](./docs/use-graft-counter.md)
-- [useGraftDialog](./docs/use-graft-dialog.md)
-- [useGraftPopover](./docs/use-graft-popover.md)
-- [useGraftReload](./docs/use-graft-reload.md)
-- [useGraftStep](./docs/use-graft-step.md)
-- [useGraftStore](./docs/use-graft-store.md)
+- [useGraftAlert](./docs/use-graft-alert.md): a confirmation, `open` returns a promise that resolves with the answer
+- [useGraftAuth](./docs/use-graft-auth.md): a token, and whether there is one
+- [useGraftCounter](./docs/use-graft-counter.md): a countdown in seconds
+- [useGraftDialog](./docs/use-graft-dialog.md): the open state of a dialog, with a payload
+- [useGraftPopover](./docs/use-graft-popover.md): the open state of a popover, with a payload and a ref for its anchor
+- [useGraftReload](./docs/use-graft-reload.md): a flag that turns on, then off again after a delay
+- [useGraftStep](./docs/use-graft-step.md): a step number between bounds, with its history
+- [useGraftStore](./docs/use-graft-store.md): a value with a setter and a reset
 
 ## Upgrading from 1.x
 

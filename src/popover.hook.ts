@@ -1,8 +1,8 @@
 import { useCallback, useId, useRef, useState } from "react";
 
-import { sanitizeSyntheticEvent } from "../../utils/sanitize-event/sanitize-event.js";
+import { sanitizeSyntheticEvent } from "./sanitize-event.helper.js";
 
-import type { GraftPopover, UseGraftPopoverOptions } from "./type.js";
+import type { GraftPopover, UseGraftPopoverOptions } from "./popover.type.js";
 
 export const useGraftPopover = <T, E = unknown>({ isActiveOnLoad = false }: UseGraftPopoverOptions = {}): GraftPopover<
   T,

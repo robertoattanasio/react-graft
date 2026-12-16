@@ -1,6 +1,6 @@
 import { useCallback, useId, useState } from "react";
 
-import type { GraftAuth, UseGraftAuthOptions } from "./type.js";
+import type { GraftAuth, UseGraftAuthOptions } from "./auth.type.js";
 
 export const useGraftAuth = <T = string>({ defaultValue = null }: UseGraftAuthOptions<T> = {}): GraftAuth<T> => {
   const id = useId();

@@ -1,6 +1,6 @@
 import { useCallback, useId, useRef, useState } from "react";
 
-import type { GraftStore, UseGraftStoreOptions } from "./type.js";
+import type { GraftStore, UseGraftStoreOptions } from "./store.type.js";
 
 export const useGraftStore = <T>({ defaultValue }: UseGraftStoreOptions<T>): GraftStore<T> => {
   const id = useId();

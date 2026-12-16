@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useState } from "react";
 
-import type { GraftReload, UseGraftReloadOptions } from "./type.js";
+import type { GraftReload, UseGraftReloadOptions } from "./reload.type.js";
 
 export const useGraftReload = ({ delay = 0 }: UseGraftReloadOptions = {}): GraftReload => {
   const id = useId();

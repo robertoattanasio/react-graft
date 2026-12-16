@@ -5,37 +5,35 @@ A factory that turns a hook into a typed React context, with side effects that b
 ## Docs
 
 - [README.md](./README.md): what it does, install, usage, the tracking rules, upgrading from 1.x, links to the docs.
-- [docs/](./docs/): [create-graft.md](./docs/create-graft.md), [inject.md](./docs/inject.md), one file per hook in `docs/hooks/`, plus [scripts.md](./docs/scripts.md) and [release.md](./docs/release.md).
+- [docs/](./docs/): [create-graft.md](./docs/create-graft.md), [inject.md](./docs/inject.md), one file per hook, `use-graft-<name>.md`, plus [scripts.md](./docs/scripts.md) and [release.md](./docs/release.md).
 
 Read the relevant doc before changing the package. When an option, a field or a behavior changes, update its doc in the same change.
 
 ## Structure
 
 ```
+index.ts             the barrel of react-graft
+hooks.ts             the barrel of react-graft/hooks
 src/
-  index.ts           the barrel of react-graft
-  graft/
-    graft.tsx        the factory
-    graft.hook.ts    the provider's store and the tracked read
-    graft.helper.ts  the store: snapshot, stable callers, listeners
-    type.ts          its options, its return, the store, the empty sentinel
-  hooks/
-    index.ts         the barrel of react-graft/hooks
-    <name>/<name>.ts the hook
-    <name>/type.ts   its options and its return
-  utils/
-    <name>/<name>.ts a helper shared by the hooks, never exported
+  graft.tsx          the factory
+  graft.hook.ts      the provider's store and the tracked read
+  graft.store.ts     the store: snapshot, stable callers, listeners
+  graft.constant.ts  the empty sentinel
+  graft.type.ts      its options, its return, the store
+  <name>.hook.ts     a ready-made hook
+  <name>.type.ts     its options and its return
+  sanitize-event.helper.ts  a helper shared by the hooks, never exported
 docs/
-  hooks/<name>.md
+  use-graft-<name>.md
 ```
 
-The root barrel never imports from `hooks/`: a project that only uses `createGraft` doesn't load them.
+The root barrel never imports from `hooks.ts` or from a ready-made hook: a project that only uses `createGraft` doesn't load them.
 
 ## Naming
 
 | What    | Convention         | Example                 |
 | ------- | ------------------ | ----------------------- |
-| file    | kebab-case         | `type.ts`               |
+| file    | kebab-case, then the role | `graft.type.ts`  |
 | type    | `Graft*`           | `GraftInject`           |
 | helper  | camelCase          | `createGraft`           |
 | hook    | `useGraft*`        | `useGraftDialog`        |
@@ -72,8 +70,8 @@ Each hook returns one object, ready to be the `graft` of `createGraft`.
 
 ## Adding a hook
 
-1. `src/hooks/<name>/<name>.ts` and `type.ts`.
-2. Export it, and its types, from `src/hooks/index.ts`.
-3. `docs/hooks/<name>.md`, same layout as the others.
+1. `src/<name>.hook.ts` and `<name>.type.ts`.
+2. Export it, and its types, from `hooks.ts`.
+3. `docs/use-graft-<name>.md`, same layout as the others.
 4. Link it in `README.md`.
 5. `npm run ts:check`.

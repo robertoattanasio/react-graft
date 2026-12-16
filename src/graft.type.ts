@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
-export const GRAFT_EMPTY = Symbol("react-graft/empty");
+import type { GRAFT_EMPTY } from "./graft.constant.js";
+
 export type GraftEmpty = typeof GRAFT_EMPTY;
 
 export type GraftInject<TValue> = (value: TValue) => void;

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 
-import { sanitizeSyntheticEvent } from "../../utils/sanitize-event/sanitize-event.js";
+import { sanitizeSyntheticEvent } from "./sanitize-event.helper.js";
 
-import type { GraftAlert } from "./type.js";
+import type { GraftAlert } from "./alert.type.js";
 
 export const useGraftAlert = <T>(): GraftAlert<T> => {
   const id = useId();
