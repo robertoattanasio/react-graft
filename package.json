@@ -1,6 +1,6 @@
 {
   "name": "react-graft",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "description": "Turns a hook into a typed React context where each component re-renders only on the fields it reads, with side effects that belong to the provider.",
   "keywords": [
     "react",
