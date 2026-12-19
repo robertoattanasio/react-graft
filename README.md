@@ -165,10 +165,6 @@ The API is the same. What changes is when components re-render:
 - Functions at the top level of the value now keep their identity. `useCallback` in the hook still works, and is no longer needed.
 - A component that read a field only inside an event handler used to see the latest value because it re-rendered anyway. Read that field in render, or call a function from the hook.
 
-## Scripts
-
-For the available project scripts and what they do, see [docs/scripts.md](./docs/scripts.md).
-
 ## License
 
 [MIT](./LICENSE)

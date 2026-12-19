@@ -1,8 +1,7 @@
 import { useCallback, useId, useState } from "react";
 
-import { sanitizeSyntheticEvent } from "./sanitize-event.helper.js";
-
 import type { GraftDialog, UseGraftDialogOptions } from "./dialog.type.js";
+import { sanitizeSyntheticEvent } from "./sanitize-event.helper.js";
 
 export const useGraftDialog = <T>({ isActiveOnLoad = false }: UseGraftDialogOptions = {}): GraftDialog<T> => {
   const id = useId();

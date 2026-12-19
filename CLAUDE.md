@@ -2,10 +2,14 @@
 
 A factory that turns a hook into a typed React context, with side effects that belong to the provider, plus state hooks under `react-graft/hooks`. Public package on npm.
 
+## Shared rules
+
+What every package shares is written once, in `node_modules/@robertoattanasio/tools/docs/`: [code.md](./node_modules/@robertoattanasio/tools/docs/code.md), [package.md](./node_modules/@robertoattanasio/tools/docs/package.md), [release.md](./node_modules/@robertoattanasio/tools/docs/release.md). Read them first. Below, only what is true in this package.
+
 ## Docs
 
 - [README.md](./README.md): what it does, install, usage, the tracking rules, upgrading from 1.x, links to the docs.
-- [docs/](./docs/): [create-graft.md](./docs/create-graft.md), [inject.md](./docs/inject.md), one file per hook, `use-graft-<name>.md`, plus [scripts.md](./docs/scripts.md) and [release.md](./docs/release.md).
+- [docs/](./docs/): [create-graft.md](./docs/create-graft.md), [inject.md](./docs/inject.md), one file per hook, `use-graft-<name>.md`.
 
 Read the relevant doc before changing the package. When an option, a field or a behavior changes, update its doc in the same change.
 
@@ -31,13 +35,13 @@ The root barrel never imports from `hooks.ts` or from a ready-made hook: a proje
 
 ## Naming
 
-| What    | Convention         | Example                 |
-| ------- | ------------------ | ----------------------- |
-| file    | kebab-case, then the role | `graft.type.ts`  |
-| type    | `Graft*`           | `GraftInject`           |
-| helper  | camelCase          | `createGraft`           |
-| hook    | `useGraft*`        | `useGraftDialog`        |
-| options | `UseGraft*Options` | `UseGraftDialogOptions` |
+| What    | Convention                | Example                 |
+| ------- | ------------------------- | ----------------------- |
+| file    | kebab-case, then the role | `graft.type.ts`         |
+| type    | `Graft*`                  | `GraftInject`           |
+| helper  | camelCase                 | `createGraft`           |
+| hook    | `useGraft*`               | `useGraftDialog`        |
+| options | `UseGraft*Options`        | `UseGraftDialogOptions` |
 
 ## Factory
 
@@ -64,9 +68,7 @@ Each hook returns one object, ready to be the `graft` of `createGraft`.
 
 ## Conventions
 
-- Relative imports end in `.js`, types are imported with `import type`.
 - React is a peer dependency. The only dependency is `proxy-compare`, for the tracked snapshot.
-- No comments in the code unless asked.
 
 ## Adding a hook
 
